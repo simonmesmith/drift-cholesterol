@@ -2,6 +2,10 @@
 
 **Could a vein replace the test tube?** A one-minute film about a proposed way to measure LDL-C and HDL-C through intact skin.
 
+**Design and production by OpenAI Codex** · Persistent mode · 2-hour budget
+
+[@simonmesmith](https://github.com/simonmesmith) set the brief and the two-hour time budget, identifying the model as **GPT-6.3 Astra**. Codex researched the measurement approach, designed the scanner, built the CAD and 3D models, wrote the simulation and interactive demos, and documented the scientific limits. Codex also scripted, animated, edited and checked the film, using OpenAI Sound for narration, music and effects.
+
 [Watch the captioned film](masters/Drift.mp4) · [Explore the scanner](masters/Drift-3D.html) · [Try the phone](masters/Drift-Phone.html) · [Read the design brief](science/Drift-Design.pdf)
 
 ![The concept scanner on a pale green background](design/stills/Hero.png)
