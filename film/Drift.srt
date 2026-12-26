@@ -1,0 +1,101 @@
+1
+00:00:00,225 --> 00:00:02,212
+What if the test tube for your next
+
+2
+00:00:02,212 --> 00:00:04,247
+cholesterol check was your own vein?
+
+3
+00:00:04,556 --> 00:00:05,578
+Meet Drift.
+
+4
+00:00:05,822 --> 00:00:08,100
+The idea is a two-minute scan,
+
+5
+00:00:08,213 --> 00:00:09,787
+without drawing a drop of blood.
+
+6
+00:00:10,100 --> 00:00:13,600
+You’d place your forearm inside the ring.
+
+7
+00:00:14,025 --> 00:00:16,041
+One coil would tag flowing blood
+
+8
+00:00:16,041 --> 00:00:17,419
+with a magnetic pulse.
+
+9
+00:00:17,747 --> 00:00:18,534
+No dye.
+
+10
+00:00:18,909 --> 00:00:20,841
+Another would listen downstream.
+
+11
+00:00:21,120 --> 00:00:23,340
+Subtract one scan from the other,
+
+12
+00:00:23,420 --> 00:00:26,630
+and the signal from skin and muscle
+should fade away.
+
+13
+00:00:26,906 --> 00:00:28,884
+LDL and HDL carry
+
+14
+00:00:28,884 --> 00:00:30,609
+the same cholesterol.
+
+15
+00:00:30,909 --> 00:00:34,003
+But smaller HDL particles diffuse faster.
+
+16
+00:00:34,256 --> 00:00:37,491
+Pair that motion with a magnetic
+fingerprint of the fats,
+
+17
+00:00:37,809 --> 00:00:39,806
+and we could estimate each share.
+
+18
+00:00:40,106 --> 00:00:42,816
+Your phone would track both over time,
+
+19
+00:00:42,928 --> 00:00:44,841
+ready to share with your doctor.
+
+20
+00:00:45,234 --> 00:00:46,069
+The catch?
+
+21
+00:00:46,444 --> 00:00:49,069
+Blood flow could swamp that tiny motion.
+
+22
+00:00:49,341 --> 00:00:51,506
+Lab accuracy is unproven.
+
+23
+00:00:51,759 --> 00:00:53,766
+First, test samples with the same
+
+24
+00:00:53,766 --> 00:00:56,231
+total cholesterol, split two ways.
+
+25
+00:00:56,590 --> 00:00:59,540
+Then compare each scan with a blood test.

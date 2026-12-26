@@ -1,0 +1,14 @@
+# Python 3.12. Versions used for the film. FFmpeg with libx264 and AAC is also required.
+numpy==2.3.5
+scipy==1.17.0
+opencv-python-headless==5.1.0.95
+skia-python==144.1
+# Source audio and the illustrated design brief
+soundfile==0.14.0
+reportlab==4.4.9
+# Optional mesh authorship and Linux native rendering
+pybind11==3.1.0
+fonttools==4.61.1
+mapbox-earcut==2.1.0
+scikit-image==0.26.0
+# CadQuery 2.7.0 is optional and best kept in a separate environment for enclosure.py.

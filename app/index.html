@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#dfeee7">
+<link rel="icon" href="data:,">
+<title>Drift | Interactive phone mockup</title>
+<style>
+@font-face{font-family:Instrument;src:url("../fonts/InstrumentSans[wdth,wght].ttf") format("truetype");font-weight:400 700}
+@font-face{font-family:Manrope;src:url("../fonts/Manrope[wght].ttf") format("truetype");font-weight:400 800}
+@font-face{font-family:Mono;src:url("../fonts/IBMPlexMono-Medium.ttf") format("truetype")}
+:root{--ink:#122e33;--sub:#476668;--teal:#006b69;--mint:#86edd7;--amber:#b95316;--hair:#d1e0da;--tint:#cce3dc;--surface:#f2f4ef;--paper:white;color-scheme:light}
+*{box-sizing:border-box}html{font:500 16px/1.36 Instrument,Arial,sans-serif;letter-spacing:-.018em;color:var(--ink);background:var(--surface);min-height:100%}
+body{margin:0}button,a{color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;touch-action:manipulation}button{border:0;outline-offset:4px;background:transparent;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #05706e;outline-offset:3px}button:active{scale:.985}button:disabled{opacity:.6;cursor:progress}main{max-width:460px;margin:0 auto;padding:30px clamp(18px,5vw,26px) 27px;background:linear-gradient(#dceee6 0%,#f2f4ef 48%);min-height:100dvh}header,.row,.brand,.pill,.status,.actions,.leg,.readout,.range,.line,.report-head{display:flex;align-items:center}header,.row,.status,.line,.report-head{justify-content:space-between}
+.brand{gap:7px;font:800 27px Manrope,Arial,sans-serif;letter-spacing:-1.35px}.brand svg{width:34px;height:34px;flex:none}.pill{font:500 11.3px/1.25 Mono,monospace;letter-spacing:.04em;background:#c3dcd4;border-radius:26px;padding:8px 14px;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:500;letter-spacing:-.047em;line-height:1.13}h1{font-size:clamp(32px,9.9vw,43px);margin-top:32px}h2{font-size:31px}h3{font-size:19px;font-weight:600;letter-spacing:-.026em}.small{color:var(--sub);font-size:15.5px}
+.filter{margin:13px 1px 16px}.range{gap:2px;background:rgba(191,216,205,.52);padding:3px;border-radius:23px}.range button{padding:7px 11px;border-radius:21px;font-size:14px;line-height:1.22;min-width:50px;color:var(--sub)}.range button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 3px #123b3611}.units{font-size:15px;color:var(--teal);display:flex;align-items:center;gap:6px;min-height:40px;font-weight:600}.units svg{width:16px;height:16px}section.card{background:white;border-radius:27px;padding:23px clamp(15px,5.25vw,25px) 17px;box-shadow:0 5px 20px #13383703}.readout{align-items:stretch;margin-bottom:13px}.readout>div{width:50%}.readout>div:nth-child(2){border-left:1px solid var(--hair);padding-left:6%}
+.leg{gap:10px;letter-spacing:-.025em;font-size:21px;font-weight:600}.leg b{display:block;width:11px;height:11px;background:var(--amber);border-radius:50%}.leg.second b{background:var(--teal)}
+.numeric{display:flex;align-items:baseline;gap:6px;margin-top:3px;white-space:nowrap}.numeric strong{font-size:clamp(36px,11.5vw,52px);letter-spacing:-.054em;line-height:1.23;font-weight:600;font-variant-numeric:tabular-nums}.numeric span{color:var(--sub);font-size:14px;letter-spacing:-.01em}
+#chart{position:relative}#chart>svg{display:block;width:100%;height:auto;overflow:visible}#chart path.guide{stroke:var(--hair);stroke-width:1}#chart text{fill:var(--sub);font:500 11.5px Mono,monospace}#chart .plot{stroke-dasharray:1;animation:trace .85s ease both}#chart text.month{font:500 14px Instrument,Arial,sans-serif}#chart text.active{font-weight:700;fill:var(--ink)}#markers{position:absolute;inset:0 0 0 0}#markers button{position:absolute;top:0;height:100%;border-radius:8px}#markers button:hover{background:#006d6b05}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.line{font-size:14.35px;color:var(--sub);padding:13px 0 2px;gap:8px}.select{margin-left:0;white-space:nowrap;font-size:15.35px;color:var(--ink);font-weight:600}.switcher{display:flex;align-items:center;gap:16px}.switcher button{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#edf5f0}.switcher svg{width:15px;height:15px}.switcher button:disabled{cursor:default;opacity:.3}
+.status{padding:20px 6px 22px;font-size:16px;gap:10px;justify-content:flex-start}.status .stamp{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#c1e2d6;color:var(--teal);flex:none}.status svg{width:18px;height:18px}.status .detail{margin-left:auto;font-size:13.8px;color:var(--sub)}
+.actions{flex-direction:column;gap:10px}.action{border-radius:33px;background:var(--ink);color:white;padding:16px 17px;min-height:57px;font-size:18px;line-height:1.25;font-weight:600;display:flex;justify-content:center;align-items:center;gap:10px;width:100%;text-decoration:none}.action svg{width:23px;height:23px;color:var(--mint)}.action.alt{background:#dbeae3;color:var(--ink)}.action.alt svg{color:#156764}.action.light{background:white;color:var(--sub);font-size:16px;min-height:43px;padding:11px}.hint{font-size:13px;line-height:1.45;color:#506d6a;text-align:center;margin:17px 8px 0}.link{border-bottom:1px solid currentColor;line-height:1.15;font-size:14px;color:var(--teal);font-weight:600}.tools{margin:20px 0 0;display:flex;justify-content:center;align-items:center;gap:24px}.tools .link{font-size:13px}
+dialog{background:white;padding:18px 25px 20px;border:0;color:var(--ink);width:min(100vw - 12px,440px);max-width:none;max-height:96dvh;border-radius:32px 32px 23px 23px;position:fixed;inset:auto 0 7px;margin:auto;overflow:auto;box-shadow:0 14px 70px #0018154d}dialog::backdrop{background:rgba(8,29,33,.44);backdrop-filter:blur(3px)}dialog[open]{animation:in .25s ease-out}dialog .handle{margin:-3px auto 20px;border-radius:4px;background:#cad8d4;width:43px;height:4px}.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}#close{border-radius:50%;background:#edf5f0;width:34px;height:34px;display:grid;place-items:center;flex:none}#close svg{width:17px;height:17px}dialog p{font-size:16px;line-height:1.47;color:var(--sub);margin-bottom:15px}dialog .actions{margin-top:19px}dialog .notice{padding:16px 19px;border-radius:18px;background:#e1f2e9;color:var(--teal);line-height:1.33;font-size:16.6px;margin-top:17px}dialog .notice.warn{color:#8b3b0f;background:#ffeddf}dialog li{margin-bottom:11px}dialog ul{padding-left:21px}dialog .link{font-size:15.5px;margin:11px 0}.report{border-top:1px solid var(--hair);margin-top:18px}table{width:100%;border-collapse:collapse;font-size:15.25px}td,th{text-align:right;padding:9px 4px;border-bottom:1px solid #dce7e1;font-weight:500;font-variant-numeric:tabular-nums}th{font-weight:600;font-size:14px;color:var(--sub)}th:first-child,td:first-child{text-align:left}td:nth-child(2){color:#a84411}td:nth-child(3){color:var(--teal)}
+.device{width:166px;height:166px;display:grid;place-items:center;position:relative;margin:24px auto 18px}.device svg{position:absolute;inset:0;width:100%;height:100%}.device strong{font-size:38px;font-weight:500;letter-spacing:-.04em;position:relative}.central{text-align:center}.central p{margin:7px 0 13px}#progress{transition:stroke-dashoffset .1s linear}div[hidden],button[hidden]{display:none}
+@keyframes in{from{transform:translateY(18px);opacity:.1}to{transform:translateY(0);opacity:1}}
+@media(min-width:520px){html{background:radial-gradient(ellipse at top,#deeee7,#b5cdca 88%)}main{margin:24px auto 32px;min-height:0;max-width:417px;border-radius:40px;padding:29px 24px 28px;box-shadow:0 16px 88px #00262218}dialog{inset:0;height:fit-content;max-height:92dvh;border-radius:28px}}
+@media(max-width:354px){.numeric strong{font-size:31px}.numeric span{font-size:12px}.pill{font-size:10px}.readout>div:nth-child(2){padding-left:5%}.range button{padding:6px 8px}.status{font-size:14px}.switcher{gap:9px}.small{font-size:14px}.switcher button{width:27px;height:27px}.leg{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:0s!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.15" transform="translate(22 22) rotate(-32)"><ellipse rx="9.6" ry="16.1" cx="-7.5"/><ellipse rx="9.6" ry="16.1"/><ellipse rx="9.6" ry="16.1" cx="7.5"/></g></svg>Drift</div><span class="pill">Simulated data</span></header>
+<h1>Your cholesterol</h1>
+<div class="row filter"><div class="range" aria-label="Chart period" role="group"><button data-n="3">3 mo</button><button data-n="6" aria-pressed="true">6 mo</button><button data-n="0">All</button></div><button class="units" id="units" aria-label="Change units"><span>mg/dL</span><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 6h15l-4-4M18 14H3l4 4"/></svg></button></div>
+<section class="card" aria-label="Example lipid history">
+<div class="readout" id="readout" aria-live="polite">
+<div><span class="leg"><b></b>LDL-C</span><div class="numeric"><strong id="l">112</strong><span>mg/dL</span></div></div>
+<div><span class="leg second"><b></b>HDL-C</span><div class="numeric"><strong id="h">58</strong><span>mg/dL</span></div></div>
+</div>
+<div id="chart"></div>
+<div class="line"><span id="date" class="select"></span><div class="switcher"><button id="prev" aria-label="Previous reading"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m10 3-5 5 5 5"/></svg></button><button id="next" aria-label="Next reading"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
+</section>
+<div class="status"><span class="stamp"><svg viewBox="0 0 23 23" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" fill="none"><path d="m5 12 4 4 9-10"/></svg></span><span id="saved">Sample history</span><button class="detail link" id="history">View table</button></div>
+<div class="actions">
+<button class="action" id="share"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M8 6.3 12 2l4 4.3M12 2v13M6.3 10H4v11h16V10h-2.3"/></svg>Share with doctor</button>
+<button class="action alt" id="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4m-10 0H3v-4M4 12h3l2-4 4 8 2-4h5"/></svg>Try a demo scan</button>
+</div>
+<p class="hint">This mockup uses fictional readings. It cannot measure cholesterol or guide medical decisions.</p>
+<div class="tools"><button class="link" id="about">How it would work</button><button class="link" id="reset" hidden>Reset demo</button></div>
+</main>
+<dialog id="sheet" aria-labelledby="title"><div class="handle"></div><div class="modal-header"><h2 id="title"></h2><button id="close" aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-width="1.9" fill="none"><path d="M4 4l12 12M4 16 16 4"/></svg></button></div><div id="body"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),sheet=$('sheet'),body=$('body');
+const samples=[['January',138,48],['February',132,51],['March',136,49],['April',121,54],['May',119,56],['June',112,58],['July',115,57],['August',107,60],['September',110,58],['October',104,62],['November',105,59],['December',103,61]];
+let count=6, useSI=false, n=6, selected=5, timer, storable=false;
+try{const stored=Number(localStorage.getItem('Drift.sandbox.exampleCount'));if(stored>=6&&stored<=samples.length&&Number.isInteger(stored))count=stored;selected=count-1;storable=true}catch{}
+const current=()=>samples.slice(Math.max(0,n?count-n:0),count);
+const units=()=>useSI?'mmol/L':'mg/dL';
+const value=x=>useSI?(x*.02586).toFixed(2):String(x);
+function act(id,fn){$(id).addEventListener('click',fn)}
+function closeSheet(){clearInterval(timer);sheet.close()}
+act('close',closeSheet);sheet.addEventListener('close',()=>clearInterval(timer));sheet.addEventListener('click',e=>{if(e.target===sheet){let r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSheet()}});
+function openSheet(title,contents){$('title').textContent=title;body.innerHTML=contents;if(!sheet.open)sheet.showModal();sheet.scrollTop=0;$('close').focus({preventScroll:true})}
+function save(){try{localStorage.setItem('Drift.sandbox.exampleCount',String(count));storable=true}catch{storable=false}}
+function show(a=true){
+ const series=current(),start=count-series.length;
+ selected=Math.max(start,Math.min(selected,count-1));
+ const sample=samples[selected];$('l').textContent=value(sample[1]);$('h').textContent=value(sample[2]);
+ document.querySelectorAll('.numeric span,#units span').forEach(s=>s.textContent=units());
+ $('readout').setAttribute('aria-label',sample[0]+'. Fictional LDL-C '+value(sample[1])+', HDL-C '+value(sample[2])+' '+units());
+ $('date').textContent=sample[0]+(selected===count-1?' · Latest':'');
+ $('prev').disabled=selected===start;$('next').disabled=selected===count-1;
+ $('saved').textContent=count===6?'Sample history':(storable?'Demo saved locally':'Saved for this session');
+ $('reset').hidden=count===6;
+ document.querySelectorAll('.range button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===n));
+ const len=series.length,step=262/(len-1),x=i=>37+i*step, y=z=>171-154*(z-20)/140;
+ let dots='',svg='<svg viewBox="0 0 313 208" role="img" aria-label="Fictional LDL-C and HDL-C history. Pick a month below or open the table.">';
+ for(const v of (useSI?[1,2,3,4]:[20,60,100,140])){let yy=y(useSI?v/.02586:v);svg+='<text x="26" y="'+(yy+4)+'" text-anchor="end">'+v+'</text><path class="guide" d="M36 '+yy+' H300"/>'}
+ svg+='<path stroke="#a4c4b8" stroke-width="1" stroke-dasharray="3 4" d="M'+x(selected-start)+' 12 V174"/>';
+ for(let j=1;j<3;j++){
+  let clr=j===1?'#bd561a':'#007370',path='M'+x(0)+' '+y(series[0][j]);
+  for(let i=1;i<len;i++){let q=x(i)-step*.5;path+=' C'+q+' '+y(series[i-1][j])+' '+q+' '+y(series[i][j])+' '+x(i)+' '+y(series[i][j])}
+  svg+='<path class="'+(a?'plot':'')+'" pathLength="1" d="'+path+'" stroke="'+clr+'" fill="none" stroke-width="2.85" stroke-linecap="round"/>';
+  series.forEach((s,i)=>{let sel=i+start===selected,attrs=' cx="'+x(i)+'" cy="'+y(s[j])+'" fill="'+clr+'"';if(sel)svg+='<circle'+attrs+' r="10.5" opacity=".14"/>';svg+='<circle'+attrs+' r="'+(sel?5.1:3.45)+'"/>'})
+ }
+ series.forEach((s,i)=>{
+  let sel=i+start===selected;
+  if(len<=7||i%2===0&&i!==len-2||i===len-1)svg+='<text x="'+x(i)+'" y="198" class="month '+(sel?'active':'')+'" text-anchor="middle">'+s[0].slice(0,3)+'</text>';
+  let l=Math.max(0,x(i)-step/2),r=Math.min(313,x(i)+step/2);
+  dots+='<button aria-label="'+s[0]+', LDL-C '+value(s[1])+', HDL-C '+value(s[2])+' '+units()+'" aria-pressed="'+sel+'" data-sample="'+(start+i)+'" style="left:'+l/3.13+'%;width:'+(r-l)/3.13+'%"></button>';
+ });
+ $('chart').innerHTML=svg+'</svg><div id="markers">'+dots+'</div>';
+ document.querySelectorAll('#markers button').forEach(b=>b.onclick=e=>{let k=Number(b.dataset.sample);selected=k;show(false);if(!e.detail)document.querySelector('[data-sample="'+k+'"]').focus()})
+}
+document.querySelectorAll('.range button').forEach(b=>b.onclick=()=>{n=Number(b.dataset.n);selected=count-1;show()});
+act('units',()=>{useSI=!useSI;show(false)});act('prev',()=>{selected--;show(false)});act('next',()=>{selected++;show(false)});
+act('reset',()=>{count=6;selected=5;n=6;useSI=false;save();show()});
+const table=rows=>'<table><thead><tr><th>Month</th><th>LDL-C</th><th>HDL-C</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+value(r[1])+'</td><td>'+value(r[2])+'</td></tr>').join('')+'</tbody></table>';
+const rangeLabel=rows=>rows[0][0]+' to '+rows.at(-1)[0]+' · '+units();
+act('history',()=>{let rows=current();openSheet('Example history','<p>'+rangeLabel(rows)+'</p>'+table(rows)+'<div class="notice">The values are fictional. Only accepted demo scans appear here.</div>')});
+act('about',()=>openSheet('How it would work','<p>Drift is a research concept for a two-minute forearm scan. It has no clinical validation.</p><ul><li>A magnetic tag would help isolate flowing blood from nearby tissue.</li><li>Particle motion and lipid spectra could help estimate the cholesterol carried by LDL and HDL.</li><li>Unstable flow or an ambiguous signal would produce a retry message.</li></ul><p>Real readings would require clinical testing against reference methods. ApoB would need independent validation.</p><div class="notice">This offline demo contains no sensor connection. It stores only the number of fictional readings shown. No information is sent automatically.</div>'));
+
+
+// Single-page, searchable PDF written in memory using standard PDF fonts.
+// Only the fixed, fictional records bundled in this document can be exported.
+function demoPDF(rows){
+ let content='',ink='0.07 0.18 0.2',grey='0.29 0.4 0.41',orange='0.69 0.28 0.07',teal='0 0.4 0.38';
+ const text=(x,y,size,s,color=ink,bold=false)=>{
+  s=String(s).replace(/[\\()]/g,k=>'\\'+k);
+  content+='BT /F'+(bold?'2':'1')+' '+size+' Tf '+color+' rg 1 0 0 1 '+x+' '+(792-y)+' Tm ('+s+') Tj ET\n';
+ };
+ const line=(x,y,w,c='0.79 0.86 0.84')=>{content+=c+' RG 0.7 w '+x+' '+(792-y)+' m '+(x+w)+' '+(792-y)+' l S\n'};
+ text(48,60,21,'Drift',ink,true);text(399,60,11,'SIMULATED DATA ONLY',teal,true);
+ line(48,82,516);text(48,127,29,'Example cholesterol history',ink,true);text(48,154,13,rows[0][0]+' to '+rows.at(-1)[0]+'   /   '+units(),grey);
+ text(48,192,12,'Month',ink,true);text(286,192,12,'LDL-C',orange,true);text(446,192,12,'HDL-C',teal,true);
+ rows.forEach((r,i)=>{let y=217+22*i;line(48,y-15,516);text(48,y,12.3,r[0]);text(286,y,12.3,value(r[1]),orange,true);text(446,y,12.3,value(r[2]),teal,true)});
+ line(48,226+22*(rows.length-1),516);
+ // Keep both traces and the exact data on a single sheet for up to 12 months.
+ const axis=585,top=267+22*(rows.length-1),left=88,right=519;
+ const xx=k=>left+(right-left)*k/(rows.length-1),yy=v=>axis-(axis-top)*(v-20)/140;
+ const num=v=>Number(v.toFixed(2));
+ text(48,top-12,10,units(),grey,true);
+ for(const tick of (useSI?[1,2,3,4]:[20,60,100,140])){
+   let y=num(yy(useSI?tick/.02586:tick));
+   if(rows.length>9 && (useSI?tick===2:tick===60))continue;
+   line(left,y,right-left,'0.84 0.89 0.87');
+   text(48,y+3,9.2,tick,grey);
+ }
+ for(let j=1;j<=2;j++){
+   const color=j===1?orange:teal;
+   content+=color+' RG 2.1 w 1 J 1 j '+rows.map((r,i)=>num(xx(i))+' '+num(792-yy(r[j]))+(i?' l':' m')).join(' ')+' S\n';
+   rows.forEach((r,i)=>{let x=num(xx(i)),y=num(792-yy(r[j]));
+     content+=color+' rg '+num(x-2.4)+' '+num(y-2.4)+' 4.8 4.8 re f\n';
+   });
+ }
+ rows.forEach((r,i)=>text(num(xx(i)-8.4),602,9.8,r[0].slice(0,3),grey));
+ text(531,num(yy(rows.at(-1)[1])+3),9.5,'LDL-C',orange,true);
+ text(531,num(yy(rows.at(-1)[2])+3),9.5,'HDL-C',teal,true);
+
+ text(48,638,15,'Fictional data for a design demonstration',ink,true);
+ text(48,664,12,'This file contains no patient measurements. The proposed device has no clinical',grey);
+ text(48,682,12,'validation. These example values cannot be used for diagnosis or treatment.',grey);
+ line(48,722,516);text(48,746,10,'DRIFT     /     RESEARCH CONCEPT',grey,true);text(530,746,10,'1 of 1',grey);
+ let obj=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>','<< /Length '+content.length+' >>\nstream\n'+content+'endstream'];
+ let out='%PDF-1.4\n',offsets=[];obj.forEach((s,i)=>{offsets.push(out.length);out+=(i+1)+' 0 obj\n'+s+'\nendobj\n'});
+ let start=out.length;out+='xref\n0 '+(offsets.length+1)+'\n0000000000 65535 f \n'+offsets.map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
+ return new Blob([out],{type:'application/pdf'});
+}
+function review(){
+ const rows=current();
+ openSheet('Review report','<p>'+rangeLabel(rows)+' · Simulated data</p>'+table(rows)+'<div class="notice">Only the fictional values above will appear in your PDF. No personal information is included.</div><div class="actions"><button id="download" class="action">Download PDF</button><button id="send" class="action alt" hidden>Open share menu</button><button id="cancel" class="action light">Close preview</button></div>');
+ const pdf=demoPDF(rows),name='Drift-simulated-report.pdf';
+ act('cancel',closeSheet);
+ act('download',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(pdf);a.download=name;body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});
+ if(typeof File==='function'&&navigator.canShare&&navigator.share){
+  let files=[new File([pdf],name,{type:pdf.type})];
+  if(navigator.canShare({files})){
+   $('send').hidden=false;
+   act('send',async()=>{try{await navigator.share({files,title:'Drift simulated report'})}catch(e){if(e.name!=='AbortError')$('send').textContent='Sharing unavailable. Download instead.'}});
+  }
+ }
+}
+act('share',()=>{
+ openSheet('Share a report','<p>'+rangeLabel(current())+' · LDL-C and HDL-C</p><div class="notice">Review the fictional data before sharing. This demo will never contact a doctor automatically.</div><div class="actions"><button id="review" class="action">Preview PDF</button><button class="action light" id="cancel">Cancel</button></div>');
+ act('review',review);act('cancel',closeSheet)
+});
+function run(unstable){
+ openSheet('Simulated scan','<div class="central"><div class="device"><svg viewBox="0 0 166 166" aria-hidden="true"><circle cx="83" cy="83" r="77" stroke="#e3efea" stroke-width="9" fill="none"/><circle id="progress" cx="83" cy="83" r="77" stroke="#06716e" stroke-width="9" stroke-linecap="round" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 83 83)"/></svg><strong id="timer">2:00</strong></div><h3 id="stage" aria-live="polite">Locating the vein</h3><p>Two-minute target · 30× playback</p></div><button id="cancel" class="action alt">Cancel scan</button>');
+ act('cancel',closeSheet);
+ let t0=performance.now();
+ timer=setInterval(()=>{
+   let u=Math.min(1,(performance.now()-t0)/4000),k=Math.ceil(120*(1-u));
+   $('timer').textContent=Math.floor(k/60)+':'+String(k%60).padStart(2,'0');
+   $('progress').style.strokeDashoffset=(1-u)*100;
+   let phase=u<.125?'Locating the vein':u<.46?'Comparing tag and control':u<.875?'Checking particle motion':'Checking signal quality';
+   if($('stage').textContent!==phase)$('stage').textContent=phase;
+   if(u===1){clearInterval(timer);
+     if(unstable){
+       openSheet('No reading','<p>The simulated blood flow was too variable to separate LDL-C and HDL-C.</p><div class="notice warn">No values were saved. In a real study, a failed scan would count toward the failure rate.</div><div class="actions"><button id="again" class="action">Retry with steady flow</button><button id="cancel" class="action light">Return to history</button></div>');
+       act('again',()=>run(false));act('cancel',closeSheet)
+     }else{
+       if(count<samples.length){count++;selected=count-1;save();show()}
+       openSheet('Demo saved','<p>'+samples[count-1][0]+' · Fictional result</p>'+table([samples[count-1]])+'<div class="notice">These values in '+units()+' are made up. No sensor was used.</div><div class="actions"><button id="done" class="action">View trend</button></div>');act('done',closeSheet)
+     }
+   }
+ },65)
+}
+act('scan',()=>{
+ if(count===samples.length){openSheet('A year of examples','<p>The demo has twelve months of fictional results. Reset to the original six months to try another example.</p><button class="action" id="startover">Reset demo</button>');act('startover',()=>{$('reset').click();closeSheet()});return}
+ openSheet('Try a demo scan','<p>Choose a fictional scenario. Each plays the proposed two-minute scan in four seconds.</p><div class="notice">No camera, Bluetooth or health data is used. The numbers are invented.</div><div class="actions"><button id="normal" class="action">Steady flow</button><button id="unstable" class="action alt">Unstable flow</button><button id="cancel" class="action light">Cancel</button></div>');
+ act('normal',()=>run(false));act('unstable',()=>run(true));act('cancel',closeSheet)
+});
+show();
+</script></body></html>

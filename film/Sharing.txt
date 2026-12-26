@@ -1,0 +1,17 @@
+Suggested post for X
+
+Could your own vein double as a test tube?
+
+Drift imagines a two-minute forearm scan that tracks LDL-C and HDL-C on your phone. The readings are simulated. The hard part is separating tiny particle movements from blood flow and proving it can match a lab.
+
+
+Video description
+
+A red blood cell tumbles through a vessel. A white scanner with a teal ring appears, and a forearm rests inside. Amber and teal coils above a vein illustrate magnetic tagging and detection. Two waveforms show how subtraction could isolate blood. An amber LDL particle and a smaller teal HDL particle carry the same molecule. Their motion and a spectrum illustrate a proposed way to estimate cholesterol in each class. A phone shows six months of fictional readings and a report preview. The film contrasts two samples with the same total cholesterol and different LDL-C and HDL-C, then proposes a blinded comparison with laboratory tests.
+
+
+Files
+
+Use Drift.mp4 for the version with open captions. The alternative Drift-clean.mp4 retains the on-screen graphics. Use the separate Drift.srt with that version if your player accepts captions. Avoid adding a second copy of the captions to the first version.
+
+The artwork in design/Cover.jpg is a separate 4:5 cover. All results and scan times are illustrative. The scanner has no clinical validation.

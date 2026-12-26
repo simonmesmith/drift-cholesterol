@@ -1,0 +1,18 @@
+Drift
+Narration transcript
+
+What if the test tube for your next cholesterol check was your own vein?
+
+Meet Drift. The idea is a two-minute scan, without drawing a drop of blood.
+
+You’d place your forearm inside the ring. One coil would tag flowing blood with a magnetic pulse. No dye. Another would listen downstream.
+
+Subtract one scan from the other, and the signal from skin and muscle should fade away.
+
+LDL and HDL carry the same cholesterol. But smaller HDL particles diffuse faster. Pair that motion with a magnetic fingerprint of the fats, and we could estimate each share.
+
+Your phone would track both over time, ready to share with your doctor.
+
+The catch? Blood flow could swamp that tiny motion. Lab accuracy is unproven.
+
+First, test samples with the same total cholesterol, split two ways. Then compare each scan with a blood test.
